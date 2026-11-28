@@ -10,7 +10,7 @@
 [node name="Map" parent="." unique_id=1652249334 instance=ExtResource("1_e2o6t")]
 
 [node name="fogo" parent="." unique_id=1072842850 instance=ExtResource("3_0sr1o")]
-position = Vector2(-271, -127)
+position = Vector2(-465, -270)
 collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009825319]
@@ -22,9 +22,9 @@ position = Vector2(-379, 0)
 position = Vector2(381, 0)
 
 [node name="CharacterBody2D" parent="." unique_id=2069768529 instance=ExtResource("2_7h61r")]
-position = Vector2(-330, -129)
+position = Vector2(-335, 0)
 side = 1
 
 [node name="CharacterBody2D2" parent="." unique_id=57572237 instance=ExtResource("2_7h61r")]
-position = Vector2(348, -121)
+position = Vector2(335, 0)
 side = -1
