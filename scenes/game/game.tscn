@@ -4,13 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://48hfhgbcltuv" path="res://scenes/players/player.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://dclsm0xb6sbd2" path="res://scenes/spells/fire.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://bdmb6ducxrfnl" path="res://scenes/misc/end.tscn" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://c3d2867wd8ukv" path="res://scenes/spells/wind.tscn" id="5_lfrn8"]
 
 [node name="game" type="Node2D" unique_id=2098349497]
 
 [node name="Map" parent="." unique_id=1652249334 instance=ExtResource("1_e2o6t")]
 
 [node name="fogo" parent="." unique_id=1072842850 instance=ExtResource("3_0sr1o")]
-position = Vector2(-271, -127)
+position = Vector2(-465, -275)
 collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009825319]
@@ -22,9 +23,12 @@ position = Vector2(-379, 0)
 position = Vector2(381, 0)
 
 [node name="CharacterBody2D" parent="." unique_id=2069768529 instance=ExtResource("2_7h61r")]
-position = Vector2(-330, -129)
+position = Vector2(-335, 0)
 side = 1
 
 [node name="CharacterBody2D2" parent="." unique_id=57572237 instance=ExtResource("2_7h61r")]
-position = Vector2(348, -121)
+position = Vector2(335, 0)
 side = -1
+
+[node name="vento" parent="." unique_id=850005887 instance=ExtResource("5_lfrn8")]
+position = Vector2(-430, -275)

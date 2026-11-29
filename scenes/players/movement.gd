@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var anim = $idle
 @export var max_speed := 300.0
 @export var acceleration := 1500.0
 @export var friction := 1800.0
@@ -7,8 +8,8 @@ extends CharacterBody2D
 var action_up: String
 var action_down: String
 
-
 func _ready():
+	anim.play()
 	scale.x = side
 	if side > 0:
 		action_up = "p1_up"

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bn3i4b04xjs2u"]
+
+[ext_resource type="Texture2D" uid="uid://bb3sxpsij600y" path="res://assets/raio.png" id="1_5penr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxoge"]
+atlas = ExtResource("1_5penr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hiy37"]
+atlas = ExtResource("1_5penr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfalf"]
+atlas = ExtResource("1_5penr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkgjx"]
+atlas = ExtResource("1_5penr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81pna"]
+atlas = ExtResource("1_5penr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pavk4"]
+atlas = ExtResource("1_5penr")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u52xe"]
+atlas = ExtResource("1_5penr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xamgt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxoge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hiy37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfalf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkgjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81pna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pavk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u52xe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unfda"]
+size = Vector2(16, 12)
+
+[node name="raio" type="Area2D" unique_id=2118646129]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=749068414]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_xamgt")
+frame_progress = 0.12626043
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=420813143]
+shape = SubResource("RectangleShape2D_unfda")

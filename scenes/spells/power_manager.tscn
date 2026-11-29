@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cko1uats0ubmj"]
+
+[ext_resource type="Script" uid="uid://bll4twmqx6jum" path="res://scenes/spells/power_manager.gd" id="1_4i2av"]
+
+[node name="PowerManager" type="Node2D" unique_id=542569700]
+script = ExtResource("1_4i2av")

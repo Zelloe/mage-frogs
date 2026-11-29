@@ -115,17 +115,15 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5un1d"]
-radius = 16.0
-height = 40.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrebb"]
+size = Vector2(20, 32)
 
-[node name="vento" type="Node2D" unique_id=1499165236]
+[node name="vento" type="Area2D" unique_id=850005887]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1053461010]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1491159584]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=852824976]
+position = Vector2(0, 4.7683716e-07)
 sprite_frames = SubResource("SpriteFrames_5un1d")
-frame_progress = 0.8227767
+frame_progress = 0.38315833
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=302922088]
-shape = SubResource("CapsuleShape2D_5un1d")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1909530563]
+shape = SubResource("RectangleShape2D_yrebb")
