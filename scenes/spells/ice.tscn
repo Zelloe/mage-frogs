@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dux6vlchk4bw4"]
+
+[ext_resource type="Texture2D" uid="uid://bcpalmol853wp" path="res://assets/gelo.png" id="1_x218v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv8ka"]
+atlas = ExtResource("1_x218v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bh8v"]
+atlas = ExtResource("1_x218v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l30cd"]
+atlas = ExtResource("1_x218v")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyxo4"]
+atlas = ExtResource("1_x218v")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unfda"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv8ka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bh8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l30cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyxo4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_uyuvt"]
+points = PackedVector2Array(8, 0, -7, -8, -7, 8)
+
+[node name="gelo" type="Area2D" unique_id=2118646129]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2000748899]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_unfda")
+frame_progress = 0.12673143
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=420813143]
+shape = SubResource("ConvexPolygonShape2D_uyuvt")

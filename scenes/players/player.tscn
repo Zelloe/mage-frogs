@@ -32,9 +32,9 @@ size = Vector2(17, 30)
 collision_mask = 0
 script = ExtResource("1_23ycj")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=378042585]
+[node name="idle" type="AnimatedSprite2D" parent="." unique_id=378042585]
 sprite_frames = SubResource("SpriteFrames_11fwb")
-frame_progress = 0.24353002
+frame_progress = 0.5874801
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2126507800]
 position = Vector2(0.5, 1)
