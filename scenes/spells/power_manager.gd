@@ -1,8 +1,6 @@
+
 extends Node
 class_name PowerManager
-
-signal powers_updated(player: int, powers: Array[String])
-signal powers_replenished
 
 const AVAILABLE_POWERS: Array[String] = [
 	"fire",
@@ -23,9 +21,6 @@ func start_game():
 	player_1_powers = draw_powers()
 	player_2_powers = draw_powers()
 
-	powers_updated.emit(1, player_1_powers)
-	powers_updated.emit(2, player_2_powers)
-
 
 func draw_powers() -> Array[String]:
 	var powers: Array[String] = []
@@ -33,6 +28,7 @@ func draw_powers() -> Array[String]:
 	while powers.size() < POWERS_PER_PLAYER:
 		var power = AVAILABLE_POWERS.pick_random()
 
+		# Impede que o mesmo poder apareça 3 vezes
 		if powers.count(power) < 2:
 			powers.append(power)
 
@@ -49,20 +45,23 @@ func consume_power(player: int, power: String) -> bool:
 	else:
 		return false
 
+	# Verifica se o jogador realmente possui o poder
 	if not inventory.has(power):
 		return false
 
+	# Remove apenas uma ocorrência
 	inventory.erase(power)
 
+	# Atualiza os estoques
 	if player == 1:
 		player_1_powers = inventory
+		print(player_1_powers)
 	else:
 		player_2_powers = inventory
+		print(player_2_powers)
 
-	powers_updated.emit(player, inventory)
-
+	# Verifica se ambos ficaram sem poderes
 	if player_1_powers.is_empty() and player_2_powers.is_empty():
 		start_game()
-		powers_replenished.emit()
 
 	return true

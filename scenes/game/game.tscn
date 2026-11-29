@@ -11,7 +11,7 @@
 [node name="Map" parent="." unique_id=1652249334 instance=ExtResource("1_e2o6t")]
 
 [node name="fogo" parent="." unique_id=1072842850 instance=ExtResource("3_0sr1o")]
-position = Vector2(-465, -275)
+position = Vector2(-465, -270)
 collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009825319]
