@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dclsm0xb6sbd2"]
 
-[ext_resource type="Script" uid="uid://cpkqki3cskx8a" path="res://scenes/spells/fire.gd" id="1_n1cdk"]
+[ext_resource type="Script" uid="uid://cpkqki3cskx8a" path="res://scenes/spells/fire/fire.gd" id="1_n1cdk"]
 [ext_resource type="Texture2D" uid="uid://bvc2bb24if61w" path="res://assets/fogo.png" id="1_xs3m7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_11fwb"]
@@ -35,7 +35,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="fogo" type="Area2D" unique_id=1663593522]
+[node name="Fire" type="Area2D" unique_id=1663593522]
 script = ExtResource("1_n1cdk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=60401633]
@@ -46,3 +46,6 @@ debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_myida")
 frame_progress = 0.0025164601
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1478203651]
+rect = Rect2(-8, -8, 16, 16)

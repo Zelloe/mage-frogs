@@ -41,7 +41,7 @@ animations = [{
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_uyuvt"]
 points = PackedVector2Array(8, 0, -7, -8, -7, 8)
 
-[node name="gelo" type="Area2D" unique_id=2118646129]
+[node name="Ice" type="Area2D" unique_id=2118646129]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2000748899]
 scale = Vector2(0.5, 0.5)
