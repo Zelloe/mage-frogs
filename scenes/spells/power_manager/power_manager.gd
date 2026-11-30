@@ -2,24 +2,30 @@
 extends Node
 class_name PowerManager
 
+# "lightning" e "ice" voltam pra lista quando tiverem script
 const AVAILABLE_POWERS: Array[String] = [
 	"fire",
 	"water",
 	"earth",
-	"lightning",
-	"wind",
-	"ice"
+	"wind"
 ]
 
 const POWERS_PER_PLAYER: int = 3
+
+signal powers_changed
 
 var player_1_powers: Array[String] = []
 var player_2_powers: Array[String] = []
 
 
+func _ready():
+	start_game()
+
+
 func start_game():
 	player_1_powers = draw_powers()
 	player_2_powers = draw_powers()
+	powers_changed.emit()
 
 
 func draw_powers() -> Array[String]:
@@ -28,11 +34,19 @@ func draw_powers() -> Array[String]:
 	while powers.size() < POWERS_PER_PLAYER:
 		var power = AVAILABLE_POWERS.pick_random()
 
-		# Impede que o mesmo poder apareça 3 vezes
-		if powers.count(power) < 2:
+		# Vento aparece no máximo uma vez; os outros, no máximo duas
+		var max_count := 1 if power == "wind" else 2
+		if powers.count(power) < max_count:
 			powers.append(power)
 
 	return powers
+
+
+func next_power(player: int) -> String:
+	var inventory: Array[String] = player_1_powers if player == 1 else player_2_powers
+	if inventory.is_empty():
+		return ""
+	return inventory[0]
 
 
 func consume_power(player: int, power: String) -> bool:
@@ -59,6 +73,8 @@ func consume_power(player: int, power: String) -> bool:
 	else:
 		player_2_powers = inventory
 		print(player_2_powers)
+
+	powers_changed.emit()
 
 	# Verifica se ambos ficaram sem poderes
 	if player_1_powers.is_empty() and player_2_powers.is_empty():

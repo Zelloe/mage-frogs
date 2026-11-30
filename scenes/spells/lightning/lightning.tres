@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://mbahui11eo5n"]
+
+[ext_resource type="Texture2D" uid="uid://bb3sxpsij600y" path="res://assets/raio.png" id="1_i8dnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7lsa"]
+atlas = ExtResource("1_i8dnm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s54yw"]
+atlas = ExtResource("1_i8dnm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwkcm"]
+atlas = ExtResource("1_i8dnm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k246"]
+atlas = ExtResource("1_i8dnm")
+region = Rect2(160, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7lsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s54yw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwkcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k246")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

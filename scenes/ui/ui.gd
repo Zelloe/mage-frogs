@@ -1,0 +1,48 @@
+extends Control
+
+const POWER_TEXTURES := {
+	"fire": preload("res://assets/fogo.png"),
+	"water": preload("res://assets/agua.png"),
+	"earth": preload("res://assets/pedra.png"),
+	"wind": preload("res://assets/vento.png"),
+}
+
+@export var power_manager: PowerManager
+@export var icon_size := 32.0
+@export var waiting_alpha := 0.4
+@onready var player_1_powers = $Player1Powers
+@onready var player_2_powers = $Player2Powers
+@onready var score_label = $ScoreLabel
+
+func _ready():
+	power_manager.powers_changed.connect(update_powers)
+	Score.changed.connect(update_score)
+	update_powers()
+	update_score()
+
+func update_score():
+	score_label.text = "%d x %d" % [Score.player_1, Score.player_2]
+
+func update_powers():
+	fill_powers(player_1_powers, power_manager.player_1_powers, false)
+	fill_powers(player_2_powers, power_manager.player_2_powers, true)
+
+# O próximo poder a sair fica aceso e do lado de fora da tela; os outros ficam apagados
+func fill_powers(container: HBoxContainer, powers: Array[String], next_on_right: bool):
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+	for i in powers.size():
+		var texture := AtlasTexture.new()
+		texture.atlas = POWER_TEXTURES[powers[i]]
+		texture.region = Rect2(0, 0, 32, 32)
+		var icon := TextureRect.new()
+		icon.texture = texture
+		icon.custom_minimum_size = Vector2(icon_size, icon_size)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if i > 0:
+			icon.modulate.a = waiting_alpha
+		container.add_child(icon)
+		if next_on_right:
+			container.move_child(icon, 0)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dx1ch4rmkv16t"]
 
+[ext_resource type="Script" path="res://scenes/spells/water/water.gd" id="2_water"]
 [ext_resource type="Texture2D" uid="uid://dm14d4sj3n787" path="res://assets/agua.png" id="1_vta52"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vta52"]
@@ -41,7 +42,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_xamgt"]
 radius = 8.0
 
-[node name="agua" type="Area2D" unique_id=2118646129]
+[node name="Water" type="Area2D" unique_id=2118646129]
+script = ExtResource("2_water")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1007157624]
 scale = Vector2(0.5, 0.5)
@@ -49,3 +51,6 @@ sprite_frames = SubResource("SpriteFrames_xamgt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=420813143]
 shape = SubResource("CircleShape2D_xamgt")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1530472096]
+rect = Rect2(-8, -8, 16, 16)

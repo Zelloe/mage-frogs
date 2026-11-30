@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c3d2867wd8ukv"]
 
+[ext_resource type="Script" path="res://scenes/spells/wind/wind.gd" id="2_wind"]
 [ext_resource type="Texture2D" uid="uid://tmpbfkfp47h4" path="res://assets/vento.png" id="1_nun2v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x210s"]
@@ -118,7 +119,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrebb"]
 size = Vector2(20, 32)
 
-[node name="vento" type="Area2D" unique_id=850005887]
+[node name="Wind" type="Area2D" unique_id=850005887]
+monitoring = false
+monitorable = false
+script = ExtResource("2_wind")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=852824976]
 position = Vector2(0, 4.7683716e-07)

@@ -2,33 +2,44 @@
 
 [ext_resource type="PackedScene" uid="uid://b282asqwi1h0e" path="res://scenes/maps/map.tscn" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://48hfhgbcltuv" path="res://scenes/players/player.tscn" id="2_7h61r"]
-[ext_resource type="PackedScene" uid="uid://dclsm0xb6sbd2" path="res://scenes/spells/fire.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://bdmb6ducxrfnl" path="res://scenes/misc/end.tscn" id="4_kelw5"]
-[ext_resource type="PackedScene" uid="uid://c3d2867wd8ukv" path="res://scenes/spells/wind.tscn" id="5_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://cko1uats0ubmj" path="res://scenes/spells/power_manager/power_manager.tscn" id="5_pmgr"]
+[ext_resource type="Script" uid="uid://bhr1igd3f3kxv" path="res://scenes/game/game.gd" id="6_game"]
+[ext_resource type="PackedScene" uid="uid://0wqh6jtaq3nx" path="res://scenes/ui/ui.tscn" id="7_ui"]
 
-[node name="game" type="Node2D" unique_id=2098349497]
+[node name="Game" type="Node2D" unique_id=2098349497]
+script = ExtResource("6_game")
 
 [node name="Map" parent="." unique_id=1652249334 instance=ExtResource("1_e2o6t")]
 
-[node name="fogo" parent="." unique_id=1072842850 instance=ExtResource("3_0sr1o")]
-position = Vector2(-465, -270)
-collision_layer = 2
+[node name="PowerManager" parent="." unique_id=542569700 instance=ExtResource("5_pmgr")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009825319]
 
-[node name="End" parent="." unique_id=1822310428 instance=ExtResource("4_kelw5")]
+[node name="LeftEnd" parent="." unique_id=1822310428 instance=ExtResource("4_kelw5")]
 position = Vector2(-379, 0)
 
-[node name="End2" parent="." unique_id=1090482719 instance=ExtResource("4_kelw5")]
+[node name="RightEnd" parent="." unique_id=1090482719 instance=ExtResource("4_kelw5")]
 position = Vector2(381, 0)
 
-[node name="CharacterBody2D" parent="." unique_id=2069768529 instance=ExtResource("2_7h61r")]
+[node name="Player1" parent="." unique_id=2069768529 node_paths=PackedStringArray("power_manager") instance=ExtResource("2_7h61r")]
 position = Vector2(-335, 0)
-side = 1
+power_manager = NodePath("../PowerManager")
 
-[node name="CharacterBody2D2" parent="." unique_id=57572237 instance=ExtResource("2_7h61r")]
+[node name="Player2" parent="." unique_id=57572237 node_paths=PackedStringArray("power_manager") instance=ExtResource("2_7h61r")]
 position = Vector2(335, 0)
 side = -1
+power_manager = NodePath("../PowerManager")
 
-[node name="vento" parent="." unique_id=850005887 instance=ExtResource("5_lfrn8")]
-position = Vector2(-430, -275)
+[node name="HUD" type="CanvasLayer" parent="." unique_id=730215846]
+follow_viewport_enabled = true
+
+[node name="UI" parent="HUD" unique_id=1340620922 node_paths=PackedStringArray("power_manager") instance=ExtResource("7_ui")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -480.0
+offset_top = -256.0
+offset_right = 480.0
+offset_bottom = 256.0
+power_manager = NodePath("../../PowerManager")

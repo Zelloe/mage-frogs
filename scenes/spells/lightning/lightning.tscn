@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://djupks30b67ns"]
+
+[ext_resource type="SpriteFrames" uid="uid://mbahui11eo5n" path="res://scenes/spells/lightning/lightning.tres" id="1_5penr"]
+
+[node name="Lightning" type="Node2D" unique_id=1677956224]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=24386697]
+sprite_frames = ExtResource("1_5penr")
+frame = 3
+frame_progress = 0.671133
