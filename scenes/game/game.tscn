@@ -17,10 +17,10 @@ script = ExtResource("6_game")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009825319]
 
 [node name="LeftEnd" parent="." unique_id=1822310428 instance=ExtResource("4_kelw5")]
-position = Vector2(-379, 0)
+position = Vector2(-352, 0)
 
 [node name="RightEnd" parent="." unique_id=1090482719 instance=ExtResource("4_kelw5")]
-position = Vector2(381, 0)
+position = Vector2(351, 0)
 
 [node name="Player1" parent="." unique_id=2069768529 node_paths=PackedStringArray("power_manager") instance=ExtResource("2_7h61r")]
 position = Vector2(-335, 0)
