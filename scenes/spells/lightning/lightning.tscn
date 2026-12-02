@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://djupks30b67ns"]
 
+[ext_resource type="Script" uid="uid://d4dcj2dft02na" path="res://scenes/spells/lightning/lightning.gd" id="1_5jw2h"]
 [ext_resource type="SpriteFrames" uid="uid://mbahui11eo5n" path="res://scenes/spells/lightning/lightning.tres" id="1_5penr"]
 
-[node name="Lightning" type="Node2D" unique_id=1677956224]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11fwb"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789772560]
+script = ExtResource("1_5jw2h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=24386697]
 sprite_frames = ExtResource("1_5penr")
 frame = 3
 frame_progress = 0.671133
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1377381213]
+shape = SubResource("RectangleShape2D_11fwb")
