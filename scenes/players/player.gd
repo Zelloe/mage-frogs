@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.y = move_toward(velocity.y, target_velocity, rate * delta)
 	move_and_slide()
-	position.y = clamp(position.y, -155, 140)
+	position.y = clamp(position.y, -100, 80)
 
 	if is_aiming:
 		aim_earth(delta)
