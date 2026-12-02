@@ -42,4 +42,6 @@ offset_left = -480.0
 offset_top = -256.0
 offset_right = 480.0
 offset_bottom = 256.0
+grow_horizontal = 1
+grow_vertical = 1
 power_manager = NodePath("../../PowerManager")
