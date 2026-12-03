@@ -1,13 +1,12 @@
-
 extends Node
 class_name PowerManager
 
-# "lightning" e "ice" voltam pra lista quando tiverem script
 const AVAILABLE_POWERS: Array[String] = [
 	"fire",
 	"water",
 	"earth",
-	"wind"
+	"wind",
+	"lightning"
 ]
 
 const POWERS_PER_PLAYER: int = 3
@@ -32,7 +31,7 @@ func draw_powers() -> Array[String]:
 	var powers: Array[String] = []
 
 	while powers.size() < POWERS_PER_PLAYER:
-		var power = AVAILABLE_POWERS.pick_random()
+		var power: String = AVAILABLE_POWERS.pick_random()
 
 		# Vento aparece no máximo uma vez; os outros, no máximo duas
 		var max_count := 1 if power == "wind" else 2
@@ -50,30 +49,14 @@ func next_power(player: int) -> String:
 
 
 func consume_power(player: int, power: String) -> bool:
-	var inventory: Array[String]
-
-	if player == 1:
-		inventory = player_1_powers
-	elif player == 2:
-		inventory = player_2_powers
-	else:
-		return false
+	var inventory: Array[String] = player_1_powers if player == 1 else player_2_powers
 
 	# Verifica se o jogador realmente possui o poder
 	if not inventory.has(power):
 		return false
 
-	# Remove apenas uma ocorrência
+	# Remove apenas uma ocorrência (o array é o mesmo do jogador, não uma cópia)
 	inventory.erase(power)
-
-	# Atualiza os estoques
-	if player == 1:
-		player_1_powers = inventory
-		print(player_1_powers)
-	else:
-		player_2_powers = inventory
-		print(player_2_powers)
-
 	powers_changed.emit()
 
 	# Verifica se ambos ficaram sem poderes

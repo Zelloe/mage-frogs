@@ -4,6 +4,7 @@ const FIRE_SCENE = preload("res://scenes/spells/fire/fire.tscn")
 const WATER_SCENE = preload("res://scenes/spells/water/water.tscn")
 const EARTH_SCENE = preload("res://scenes/spells/earth/earth.tscn")
 const WIND_SCENE = preload("res://scenes/spells/wind/wind.tscn")
+const LIGHTNING_SCENE = preload("res://scenes/spells/lightning/lightning.tscn")
 
 signal died(player_id: int)
 
@@ -19,6 +20,7 @@ signal died(player_id: int)
 @export var earth_aim_speed := 40.0
 @export var aim_line_length := 40.0
 @export var aim_line_color := Color(1, 1, 1, 0.6)
+@export var death_duration := 0.4
 var player_id: int
 var action_up: String
 var action_down: String
@@ -26,6 +28,7 @@ var action_attack: String
 var shield: Node2D
 var is_aiming := false
 var earth_angle := 0.0
+var is_dead := false
 
 func _ready():
 	anim.play()
@@ -45,7 +48,6 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis(action_up, action_down)
 	var target_velocity := direction * max_speed
 	var rate := acceleration if direction != 0.0 else friction
-	
 	velocity.y = move_toward(velocity.y, target_velocity, rate * delta)
 	move_and_slide()
 	position.y = clamp(position.y, -100, 80)
@@ -91,9 +93,11 @@ func cast(power: String) -> bool:
 			var angle := deg_to_rad(earth_angle)
 			spawn_projectile(EARTH_SCENE, forward.rotated(angle))
 			spawn_projectile(EARTH_SCENE, forward.rotated(-angle))
+		"lightning":
+			spawn_projectile(LIGHTNING_SCENE, forward)
 		"wind":
 			# Não acumula escudos: sem gastar o poder se já tiver um
-			if shield:
+			if has_shield():
 				return false
 			shield = WIND_SCENE.instantiate()
 			add_child(shield)
@@ -116,10 +120,29 @@ func _draw():
 	draw_line(Vector2.ZERO, forward.rotated(angle), aim_line_color, 1.0)
 	draw_line(Vector2.ZERO, forward.rotated(-angle), aim_line_color, 1.0)
 
+# O vento some sozinho depois de um tempo, então a referência pode ter ficado inválida
+func has_shield() -> bool:
+	return is_instance_valid(shield) and not shield.is_queued_for_deletion()
+
 func hit():
-	if shield:
+	if is_dead:
+		return
+	if has_shield():
 		shield.queue_free()
 		shield = null
 		return
+	die()
+
+func die():
+	is_dead = true
+	is_aiming = false
+	queue_redraw()
+	set_physics_process(false)
+	$CollisionShape2D.set_deferred("disabled", true)
 	died.emit(player_id)
-	queue_free()
+	# Pisca em branco e encolhe sumindo
+	var tween := create_tween()
+	tween.tween_property(anim, "modulate", Color(4, 4, 4), death_duration * 0.25)
+	tween.tween_property(anim, "modulate", Color(1, 1, 1, 0), death_duration * 0.75)
+	tween.parallel().tween_property(anim, "scale", Vector2(1.5, 0.2), death_duration * 0.75)
+	tween.tween_callback(queue_free)
