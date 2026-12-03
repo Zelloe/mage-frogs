@@ -11,3 +11,8 @@ func add_point(player: int):
 	else:
 		player_2 += 1
 	changed.emit()
+
+func reset():
+	player_1 = 0
+	player_2 = 0
+	changed.emit()

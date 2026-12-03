@@ -16,3 +16,8 @@ shape = SubResource("CircleShape2D_pedra")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1949024883]
 scale = Vector2(0.390625, 0.390625)
 texture = ExtResource("2_pedra")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1350758290]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1350758291]
+shape = SubResource("CircleShape2D_pedra")

@@ -1,18 +1,22 @@
 extends Control
 
-const POWER_TEXTURES := {
+# Usados quando o poder ainda não tem ícone próprio em power_icons
+const POWER_SPRITES := {
 	"fire": preload("res://assets/fogo.png"),
 	"water": preload("res://assets/agua.png"),
 	"earth": preload("res://assets/pedra.png"),
 	"wind": preload("res://assets/vento.png"),
+	"lightning": preload("res://assets/raio.png"),
 }
 
 @export var power_manager: PowerManager
+@export var power_icons: PowerIcons = preload("res://scenes/ui/power_icons.tres")
 @export var icon_size := 32.0
 @export var waiting_alpha := 0.4
 @onready var player_1_powers = $Player1Powers
 @onready var player_2_powers = $Player2Powers
 @onready var score_label = $ScoreLabel
+@onready var round_label = $RoundLabel
 
 func _ready():
 	power_manager.powers_changed.connect(update_powers)
@@ -22,6 +26,13 @@ func _ready():
 
 func update_score():
 	score_label.text = "%d x %d" % [Score.player_1, Score.player_2]
+
+func show_round_winner(player: int):
+	round_label.text = "P%d marcou!" % player
+	round_label.visible = true
+	round_label.scale = Vector2(0.5, 0.5)
+	var tween := create_tween()
+	tween.tween_property(round_label, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func update_powers():
 	fill_powers(player_1_powers, power_manager.player_1_powers, false)
@@ -33,11 +44,8 @@ func fill_powers(container: HBoxContainer, powers: Array[String], next_on_right:
 		container.remove_child(child)
 		child.queue_free()
 	for i in powers.size():
-		var texture := AtlasTexture.new()
-		texture.atlas = POWER_TEXTURES[powers[i]]
-		texture.region = Rect2(0, 0, 32, 32)
 		var icon := TextureRect.new()
-		icon.texture = texture
+		icon.texture = get_power_icon(powers[i])
 		icon.custom_minimum_size = Vector2(icon_size, icon_size)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -46,3 +54,12 @@ func fill_powers(container: HBoxContainer, powers: Array[String], next_on_right:
 		container.add_child(icon)
 		if next_on_right:
 			container.move_child(icon, 0)
+
+func get_power_icon(power: String) -> Texture2D:
+	var icon: Texture2D = power_icons.get(power) if power_icons else null
+	if icon:
+		return icon
+	var texture := AtlasTexture.new()
+	texture.atlas = POWER_SPRITES[power]
+	texture.region = Rect2(0, 0, 32, 32)
+	return texture
