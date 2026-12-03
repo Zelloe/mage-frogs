@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ydqgbi5x1t35"]
+
+[ext_resource type="Texture2D" uid="uid://bj7umj8gm8rf1" path="res://assets/bau-fechado.png" id="1_4p17j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmbdg"]
+atlas = ExtResource("1_4p17j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_11fwb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmbdg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11fwb"]
+size = Vector2(26, 19)
+
+[node name="Chest" type="Area2D" unique_id=38617227]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=843348075]
+sprite_frames = SubResource("SpriteFrames_11fwb")
+frame_progress = 0.45237675
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1373993581]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_11fwb")

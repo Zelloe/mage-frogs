@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dbfl7v8p8nyaj"]
+
+[ext_resource type="Texture2D" uid="uid://iyt2pykr8vnm" path="res://assets/bau-aberto.png" id="1_t5gh7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3vn3"]
+atlas = ExtResource("1_t5gh7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_myida"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3vn3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Chest2" type="Area2D" unique_id=38617227]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1540036217]
+sprite_frames = SubResource("SpriteFrames_myida")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2006455696]
+polygon = PackedVector2Array(-11, 16, 4, 16, 14, 14, 14, 2, 7, -7, 0, -8, -3, -8, -11, -6, -13, -3, -13, 1, -11, 4)

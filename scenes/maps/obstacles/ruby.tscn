@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://tnvhq85jypql"]
+
+[ext_resource type="Texture2D" uid="uid://bq08wtjgtpxyg" path="res://assets/rubi.png" id="1_cm0hl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beppf"]
+atlas = ExtResource("1_cm0hl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nunhi"]
+atlas = ExtResource("1_cm0hl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxdy2"]
+atlas = ExtResource("1_cm0hl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cv3b5"]
+atlas = ExtResource("1_cm0hl")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74hgy"]
+atlas = ExtResource("1_cm0hl")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_11fwb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beppf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nunhi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxdy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cv3b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74hgy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_jtudg"]
+points = PackedVector2Array(-11, 15, -3, -4, 3, -4, 11, 15)
+
+[node name="Ruby" type="Area2D" unique_id=266083673]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=842224979]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_11fwb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1328236385]
+shape = SubResource("ConvexPolygonShape2D_jtudg")

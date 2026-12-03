@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bpeu6yc575e"]
+
+[ext_resource type="Texture2D" uid="uid://dx56tvd6bl2os" path="res://assets/safira.png" id="1_a555j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5olt"]
+atlas = ExtResource("1_a555j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2qnr"]
+atlas = ExtResource("1_a555j")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nd14"]
+atlas = ExtResource("1_a555j")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjjqx"]
+atlas = ExtResource("1_a555j")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dht4m"]
+atlas = ExtResource("1_a555j")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_11fwb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5olt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2qnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nd14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjjqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dht4m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_jtudg"]
+points = PackedVector2Array(-9, 16, 9, 16, 1, -6, -1, -6)
+
+[node name="Sapphire" type="Area2D" unique_id=2037019426]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=278172088]
+sprite_frames = SubResource("SpriteFrames_11fwb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1895326337]
+shape = SubResource("ConvexPolygonShape2D_jtudg")
