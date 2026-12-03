@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://48hfhgbcltuv"]
 
 [ext_resource type="Script" uid="uid://b7rnv01i1kn7a" path="res://scenes/players/player.gd" id="1_23ycj"]
-[ext_resource type="Texture2D" uid="uid://hxhojo2adqhq" path="res://assets/goblin_idle.png" id="2_23ycj"]
+[ext_resource type="Texture2D" uid="uid://duv0x64plmqkx" path="res://assets/goblin.png" id="2_23ycj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8dy6e"]
 atlas = ExtResource("2_23ycj")

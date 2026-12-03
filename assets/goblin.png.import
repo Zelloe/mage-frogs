@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqi2wxtnddf85"
-path="res://.godot/imported/magicspells_logo.png-db7429ec3e50cfb470a2fa2cdb95fcd1.ctex"
+uid="uid://duv0x64plmqkx"
+path="res://.godot/imported/goblin.png-61d54b8a74eb2a340d8f75faefb5f8d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/magicspells_logo.png"
-dest_files=["res://.godot/imported/magicspells_logo.png-db7429ec3e50cfb470a2fa2cdb95fcd1.ctex"]
+source_file="res://assets/goblin.png"
+dest_files=["res://.godot/imported/goblin.png-61d54b8a74eb2a340d8f75faefb5f8d8.ctex"]
 
 [params]
 

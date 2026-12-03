@@ -2,16 +2,16 @@ extends Control
 
 # Usados quando o poder ainda não tem ícone próprio em power_icons
 const POWER_SPRITES := {
-	"fire": preload("res://assets/fogo.png"),
-	"water": preload("res://assets/agua.png"),
-	"earth": preload("res://assets/pedra.png"),
-	"wind": preload("res://assets/vento.png"),
-	"lightning": preload("res://assets/raio.png"),
+	"fire": preload("res://assets/icons/fire.png"),
+	"water": preload("res://assets/icons/water.png"),
+	"earth": preload("res://assets/icons/earth.png"),
+	"wind": preload("res://assets/icons/air.png"),
+	"lightning": preload("res://assets/icons/lightning.png"),
 }
 
 @export var power_manager: PowerManager
 @export var power_icons: PowerIcons = preload("res://scenes/ui/power_icons.tres")
-@export var icon_size := 32.0
+@export var icon_size := 64.0
 @export var waiting_alpha := 0.4
 @onready var player_1_powers = $Player1Powers
 @onready var player_2_powers = $Player2Powers
@@ -28,7 +28,8 @@ func update_score():
 	score_label.text = "%d x %d" % [Score.player_1, Score.player_2]
 
 func show_round_winner(player: int):
-	round_label.text = "P%d marcou!" % player
+	var player_name := "Godfrey" if player == 1 else "Epstheus"
+	round_label.text = "%s marcou!" % player_name
 	round_label.visible = true
 	round_label.scale = Vector2(0.5, 0.5)
 	var tween := create_tween()

@@ -14,23 +14,23 @@ script = ExtResource("1_ui")
 
 [node name="Player1Powers" type="HBoxContainer" parent="." unique_id=1340620923]
 layout_mode = 1
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 16.0
-offset_bottom = 48.0
-theme_override_constants/separation = 8
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 32.0
+offset_bottom = 96.0
+theme_override_constants/separation = 16
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1340620924]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -80.0
-offset_top = 12.0
-offset_right = 80.0
-offset_bottom = 52.0
+offset_left = -160.0
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 104.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 64
 text = "0 x 0"
 horizontal_alignment = 1
 
@@ -39,12 +39,12 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -16.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 48.0
+offset_left = -32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 96.0
 grow_horizontal = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 16
 
 [node name="RoundLabel" type="Label" parent="." unique_id=1340620926]
 visible = false
@@ -54,16 +54,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -30.0
-offset_right = 200.0
-offset_bottom = 30.0
+offset_left = -400.0
+offset_top = -60.0
+offset_right = 400.0
+offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(200, 30)
+pivot_offset = Vector2(400, 60)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
-text = "P1 marcou!"
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 80
+text = "Godfrey marcou!"
 horizontal_alignment = 1
 vertical_alignment = 1

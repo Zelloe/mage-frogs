@@ -14,6 +14,7 @@ signal died(player_id: int)
 @export var friction := 1800.0
 @export var side := 1
 @export var power_manager: PowerManager
+@export var character_frames: SpriteFrames
 @export var spawn_distance := 24.0
 @export var earth_min_angle := 15.0
 @export var earth_max_angle := 45.0
@@ -31,7 +32,10 @@ var earth_angle := 0.0
 var is_dead := false
 
 func _ready():
+	if character_frames:
+		anim.sprite_frames = character_frames
 	anim.play()
+	anim.animation_finished.connect(_on_animation_finished)
 	anim.flip_h = side < 0
 	if side > 0:
 		player_id = 1
@@ -80,6 +84,12 @@ func use_power(power: String):
 	if power == "" or not cast(power):
 		return
 	power_manager.consume_power(player_id, power)
+	if anim.sprite_frames.has_animation("attack"):
+		anim.play("attack")
+
+func _on_animation_finished() -> void:
+	if anim.animation == "attack":
+		anim.play("default")
 
 func cast(power: String) -> bool:
 	var forward := Vector2(side, 0)

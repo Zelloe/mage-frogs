@@ -6,8 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://cko1uats0ubmj" path="res://scenes/spells/power_manager/power_manager.tscn" id="5_pmgr"]
 [ext_resource type="Script" uid="uid://bhr1igd3f3kxv" path="res://scenes/game/game.gd" id="6_game"]
 [ext_resource type="PackedScene" uid="uid://0wqh6jtaq3nx" path="res://scenes/ui/ui.tscn" id="7_ui"]
+[ext_resource type="SpriteFrames" uid="uid://bkc2fat6p43ju" path="res://assets/godfrey.tres" id="8_godfrey"]
+[ext_resource type="SpriteFrames" uid="uid://bdrypuewwdlhq" path="res://assets/epstheus.tres" id="9_epstheus"]
 
 [node name="Game" type="Node2D" unique_id=2098349497]
+scale = Vector2(2, 2.1199996)
 script = ExtResource("6_game")
 
 [node name="Map" parent="." unique_id=1652249334 instance=ExtResource("1_e2o6t")]
@@ -25,23 +28,15 @@ position = Vector2(256, 0)
 [node name="Player1" parent="." unique_id=2069768529 node_paths=PackedStringArray("power_manager") instance=ExtResource("2_7h61r")]
 position = Vector2(-239, 0)
 power_manager = NodePath("../PowerManager")
+character_frames = ExtResource("8_godfrey")
 
 [node name="Player2" parent="." unique_id=57572237 node_paths=PackedStringArray("power_manager") instance=ExtResource("2_7h61r")]
 position = Vector2(239, 0)
 side = -1
 power_manager = NodePath("../PowerManager")
+character_frames = ExtResource("9_epstheus")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=730215846]
-follow_viewport_enabled = true
 
 [node name="UI" parent="HUD" unique_id=1340620922 node_paths=PackedStringArray("power_manager") instance=ExtResource("7_ui")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -480.0
-offset_top = -256.0
-offset_right = 480.0
-offset_bottom = 256.0
-grow_horizontal = 1
-grow_vertical = 1
 power_manager = NodePath("../../PowerManager")
